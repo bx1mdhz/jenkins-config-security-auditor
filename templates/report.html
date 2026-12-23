@@ -1,0 +1,8 @@
+<!doctype html><title>Report</title>
+<link rel="stylesheet" href="/static/style.css">
+<h1>{{audit.name}} — {{audit.score}}/100 (grade {{audit.grade}})</h1>
+<p><a href="/">New audit</a> · <a href="/audit/{{audit.id}}.md">Markdown report</a></p>
+<h2>Category scores</h2><ul>{% for k,v in audit.categories.items() %}<li>{{k}}: {{v.score}}/100 ({{v.failed}}/{{v.total}} failed)</li>{% endfor %}</ul>
+<h2>Findings</h2>{% if not audit.findings %}<p>No findings. Good job.</p>{% endif %}
+<ul>{% for f in audit.findings %}<li><b>[{{f.severity}}] {{f.title}}</b> ({{f.category}}) — Fix: {{f.fix}}<br><code>{{f.evidence}}</code></li>{% endfor %}</ul>
+<footer><img src="/static/signature.svg" alt="KADIM Mohamed" height="40"><p>By KADIM Mohamed</p></footer>
